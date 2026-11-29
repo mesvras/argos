@@ -60,7 +60,7 @@ docs/specimen.html        preview estático (descartável)
 | --- | -------------------------------------------------------------- | --------- |
 | 2a  | Mesclar scaffold Next + tokens                                 | ✅ feito  |
 | 2a′ | Adaptar `DESIGN.md` à optometria                               | ✅ feito  |
-| 2b  | shadcn init (new-york, CSS vars) sem sobrescrever `globals.css` | pendente  |
+| 2b  | shadcn init (new-york, CSS vars) sem sobrescrever `globals.css` | ✅ feito  |
 | 2c  | Componentes base em `components/ui`                            | pendente  |
 | 2d  | Componentes clínicos/ERP + helpers pt-BR                       | pendente  |
 | 2e  | Lint anti-improviso                                            | pendente  |
@@ -69,7 +69,7 @@ docs/specimen.html        preview estático (descartável)
 
 Detalhes de cada sub-passo:
 
-- **2b** — o init tenta reescrever `globals.css` com `:root`/`@theme` próprios: descartar; aliases já cobrem as variáveis do shadcn. Conferir que `--radius-*` do shadcn não reaparece.
+- **2b** — feito sem `shadcn init` (CLI 4.x passou a usar presets): `components.json` escrito à mão, estilo new-york. `shadcn add` importa `cn` do pacote npm `cn`, que não conhece nossas escalas (`h-control`, `text-reading`, `duration-*`): **sempre trocar para `@/lib/utils`** (regra de lint no 2e). `dark:` desligado por `@custom-variant dark` (light-only).
 - **2c** — button (primary, secondary, outline, ghost, danger-outline, danger), input, select, combobox, checkbox, dialog, sheet, popover, tooltip, tabs, table, badge, toast (sonner, sem dado de paciente). Aplicar `h-control`, `rounded-md`, `text-sm`, `duration-fast`, `ease-standard`.
 - **2d** — `PatientStoryboard`, `ClinicalAlert`, `StatusBadge`, `DataTable` (TanStack), `PageHeader`, `AppSidebar`, `EmptyState`, `ErrorState`, `LoadingState`, `ResultValue`, helpers pt-BR (`formatDecimal`, `formatDate`, `maskCPF`); `RefractionGrid`, `VisualAcuity` (spec em `DESIGN.md` §7).
 - **2e** — bloquear classes arbitrárias, hex/rgb em `className`/`style`, imports de `Button/Input/Table` fora de `@/components/ui`. Candidato: `eslint-plugin-better-tailwindcss` + `no-restricted-syntax`/`no-restricted-imports`; fallback: grep no CI.
@@ -78,6 +78,9 @@ Detalhes de cada sub-passo:
 - **2g** — `poweredByHeader: false`; CSP com nonce (`default-src 'self'`); `Referrer-Policy: no-referrer`; `X-Content-Type-Options: nosniff`; `frame-ancestors 'none'`; `Permissions-Policy`; `robots` noindex; `NEXT_TELEMETRY_DISABLED=1`.
 
 ## Pendências
+
+- **Validar D9 (cilindro negativo, transposição na entrada) com optometrista cliente.** Provisório até lá; lembrar antes de implementar `RefractionGrid`/transposição (2d). Manter a lógica isolada para permitir troca.
+- **Validar com optometrista cliente** a convenção de cilindro negativo com transposição na entrada (`DESIGN.md` D9) antes do 2d. Manter a lógica de transposição isolada para permitir mudança.
 
 - Tailwind ligado só via Turbopack; Storybook/Vitest (Passo 3) exigirão `@tailwindcss/postcss`.
 
