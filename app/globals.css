@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* Fontes: importadas em app/layout.tsx via @fontsource-variable (self-hosted, sem request a terceiros). */
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 100%; /* respeita a preferência do usuário; tokens em rem */
+    color: var(--text);
+    background: var(--canvas);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+  }
+
+  /* Números sempre tabulares: doses, valores, horários e datas alinham em colunas. */
+  body,
+  input,
+  textarea,
+  select,
+  button {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Texto clínico longo (evolução, anamnese, laudos). */
+  .prose-clinical {
+    font-size: var(--text-reading);
+    line-height: var(--text-reading--line-height);
+    max-width: 72ch;
+  }
+
+  * {
+    border-color: var(--border);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  ::placeholder {
+    color: var(--text-placeholder);
+  }
+
+  ::selection {
+    background: var(--primary-subtle);
+    color: var(--primary-subtle-fg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Utilitários de densidade (altura de controles e linhas de tabela). */
+@utility h-control {
+  height: var(--size-control-default);
+}
+@utility h-control-compact {
+  height: var(--size-control-compact);
+}
+@utility h-control-comfortable {
+  height: var(--size-control-comfortable);
+}
+@utility h-row {
+  height: var(--size-row-default);
+}
+@utility h-row-compact {
+  height: var(--size-row-compact);
+}
+@utility h-row-comfortable {
+  height: var(--size-row-comfortable);
+}
+@utility duration-fast {
+  transition-duration: var(--motion-duration-fast);
+}
+@utility duration-base {
+  transition-duration: var(--motion-duration-base);
+}
