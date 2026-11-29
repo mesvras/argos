@@ -74,6 +74,7 @@ for (const bg of ["canvas", "surface", "surface-sunken", "surface-hover", "surfa
 }
 pairs.push(
   ["text-placeholder", "surface", AA, "placeholder (WCAG conta como texto)"],
+  ["text-placeholder", "canvas", AA, "placeholder sobre canvas"],
   ["border-strong", "surface", UI, "borda de input (1.4.11)"],
   ["border-strong", "canvas", UI, "borda de input (1.4.11)"],
   ["focus-ring", "surface", UI, "foco (2.4.11/1.4.11)"],
@@ -81,6 +82,7 @@ pairs.push(
   ["primary-fg", "primary", AA, "botão primário"],
   ["primary-fg", "primary-hover", AA, "botão primário hover"],
   ["primary", "surface", AA, "link"],
+  ["primary", "canvas", AA, "link sobre canvas"],
   ["primary-subtle-fg", "primary-subtle", AA, "item selecionado"],
 );
 for (const s of ["danger", "warning", "success", "info", "clinical-critical", "clinical-caution"]) {

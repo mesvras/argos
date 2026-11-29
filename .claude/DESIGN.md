@@ -1,4 +1,4 @@
-# DESIGN.md — ERP Clínica
+# DESIGN.md — Argos, ERP de clínica de optometria
 
 > Fonte de verdade da identidade visual. Humanos e agentes (Claude Code, Cursor) devem seguir este documento **estritamente**.
 > Valores concretos vivem em `tokens/tokens.json` (DTCG 2025.10). Este arquivo explica **o porquê** e **quando usar**.
@@ -10,7 +10,15 @@
 
 **Tom:** clínico sóbrio. Sério sem ser frio, preciso sem ser burocrático. A interface some; o paciente e o dado aparecem.
 
-**Usuário primário:** médicos e profissionais de saúde, lendo e registrando entre consultas. Otimizamos para **leitura rápida, baixo erro e pouca carga visual** em uso prolongado.
+**Usuário primário:** optometristas, lendo e registrando entre consultas. Otimizamos para **leitura rápida, baixo erro e pouca carga visual** em uso prolongado.
+
+| Perfil       | Uso                                                                  |
+| ------------ | -------------------------------------------------------------------- |
+| Optometrista | Exame, prontuário, receita, ordem de serviço                          |
+| Recepção     | Agenda, cadastro de paciente, check-in                               |
+| Financeiro   | Cobrança de consultas (futuro). Sem venda de produtos                |
+
+**Fora do escopo:** venda de óculos e lentes, estoque e operação de ótica. Uma ferramenta separada cobre essa área. A **ordem de serviço** do Argos é um documento clínico: a especificação da lente que o optometrista envia à ótica.
 
 ### Referências
 
@@ -78,7 +86,7 @@ O Tailwind tem as paletas padrão **removidas** (`--color-*: initial`). `bg-red-
 ### Regras de cor
 
 - **Proibido:** hex, `rgb()`, `oklch()` e classes arbitrárias (`bg-[#…]`, `text-[…]`) em componentes. Use token.
-- **`clinical-critical` é reservado** a risco ao paciente: alergia, resultado crítico, interação grave. Nunca para erro de formulário ou ação destrutiva — isso é `danger`.
+- **`clinical-critical` é reservado** a risco ao paciente: alergia, PIO crítica, sinal que exige encaminhamento. Nunca para erro de formulário ou ação destrutiva — isso é `danger`.
 - **Ação destrutiva** usa `danger` em botão outline/ghost por padrão; sólido só no passo de confirmação.
 - **Nunca só cor:** status e anormalidade sempre com ícone, seta (↑ ↓) ou texto.
 - `warning`/`clinical-caution` sólidos são claros: texto **escuro** (`-fg`). Não usar como cor de texto — use `-text`.
@@ -89,7 +97,7 @@ O Tailwind tem as paletas padrão **removidas** (`--color-*: initial`). `bg-red-
 ## 4. Tipografia
 
 **Família:** Atkinson Hyperlegible Next (UI e texto) + Atkinson Hyperlegible Mono (códigos).
-Criada pelo Braille Institute para **distinguir caracteres confundíveis** (`1 l I`, `0 O`, `rn m`). Em clínica isso é requisito de segurança: dose, código e lote não podem ser mal lidos. Zero com barra é intencional.
+Criada pelo Braille Institute para **distinguir caracteres confundíveis** (`1 l I`, `0 O`, `rn m`). Em clínica isso é requisito de segurança: valores de refração, eixo e códigos não podem ser mal lidos. Zero com barra é intencional.
 Carregada self-hosted via `@fontsource-variable` (sem request a Google Fonts — ver §9).
 
 | Token     | Tamanho | Altura de linha | Uso                                              |
@@ -99,7 +107,7 @@ Carregada self-hosted via `@fontsource-variable` (sem request a Google Fonts —
 | `xl`      | 20      | 1.35            | Título de seção                                  |
 | `lg`      | 18      | 1.4             | Subseção, nome do paciente no Storyboard         |
 | `md`      | 16      | 1.5             | Título de card                                   |
-| `reading` | 15      | 1.6             | Texto clínico longo (evolução, laudo) — `.prose-clinical` |
+| `reading` | 15      | 1.6             | Texto clínico longo (anamnese, observações do exame) — `.prose-clinical` |
 | `base`    | 14      | 1.45            | **Padrão da interface**                          |
 | `sm`      | 13      | 1.45            | Tabelas, metadados, botões                       |
 | `xs`      | 12      | 1.4             | Legendas, cabeçalhos de grupo. Mínimo absoluto.  |
@@ -107,10 +115,17 @@ Carregada self-hosted via `@fontsource-variable` (sem request a Google Fonts —
 **Pesos:** `regular` 400, `medium` 500 (rótulos, botões), `semibold` 600 (títulos), `bold` 700 (raro).
 
 **Regras:**
-- Numerais **tabulares** globais (`tabular-nums`): doses, valores, datas e horários alinham.
-- `font-mono` só para **códigos**: CID, TUSS, prontuário, carteirinha, lote. Não para valores numéricos.
+- Numerais **tabulares** globais (`tabular-nums`): valores de refração, medidas, datas e horários alinham.
+- `font-mono` só para **códigos**: nº de prontuário, nº da ordem de serviço, carteirinha, lote da lente de contato. Não para valores numéricos.
 - Texto clínico longo: `.prose-clinical` (15px, máx. 72ch).
-- Formatação pt-BR: vírgula decimal (`11,8`), data `dd/mm/aaaa`, hora `HH:mm`, espaço entre número e unidade (`750 mg`).
+- Formatação pt-BR: vírgula decimal (`11,8`), data `dd/mm/aaaa`, hora `HH:mm`, espaço entre número e unidade (`16 mmHg`).
+- Refração:
+  - Esfera, cilindro e adição: sinal sempre explícito, duas casas, passo 0,25 D (`+1,25`, `−0,75`). A exibição usa o sinal tipográfico `−` (U+2212). Na digitação, o campo aceita `-` e converte para `−`.
+  - Zero por coluna: esfera `Plano`; cilindro vazio (sem eixo); adição vazia (sem adição).
+  - Eixo: inteiro de 1 a 180 com `°` (`90°`). 0° é escrito como 180°. Só existe quando há cilindro.
+  - Convenção do cilindro: **sempre negativo** ao gravar e exibir. Receita externa em cilindro positivo é transposta na entrada (esfera + cilindro; cilindro com sinal oposto; eixo ± 90°, entre 1 e 180), com aviso visível de que houve transposição.
+  - A ordem de serviço informa a convenção de forma explícita.
+  - DNP e altura: uma casa, em mm (`31,5 mm`).
 - Sem caixa-alta em frases. `uppercase` só em rótulos de grupo `xs` com `tracking-wide`.
 
 ---
@@ -139,7 +154,7 @@ Utilitários: `h-control`, `h-control-compact`, `h-control-comfortable`, `h-row`
 
 **Elevação:** `shadow-popover` (menus, combobox, tooltip) e `shadow-overlay` (dialog, sheet). Cards **não** têm sombra — têm borda.
 
-**Movimento:** `duration-fast` 120ms (hover, foco), `duration-base` 180ms (abrir popover), `--motion-duration-slow` 240ms (sheet). Curvas `ease-standard` (entrada) e `ease-exit` (saída). Sem bounce, sem spring.
+**Movimento:** `duration-fast` 120ms (hover, foco), `duration-base` 180ms (abrir popover), `duration-slow` 240ms (sheet). Curvas `ease-standard` (entrada) e `ease-exit` (saída). Sem bounce, sem spring.
 **Alertas clínicos nunca animam** (nada de piscar/pulsar). `prefers-reduced-motion` zera transições.
 
 ---
@@ -150,23 +165,48 @@ Utilitários: `h-control`, `h-control-compact`, `h-control-comfortable`, `h-row`
 Coluna fixa à esquerda (288px) em **toda** tela dentro do contexto de um paciente. Ordem fixa:
 1. Nome social (se houver) em destaque; nome de registro abaixo em `text-muted`.
 2. Idade · sexo · nº prontuário (`font-mono`) · convênio + carteirinha.
-3. **Alergias** — bloco `clinical-critical-subtle` com ícone. Sem alergias: texto explícito "Nenhuma alergia conhecida" (ausência ≠ não informado; "Não informado" em `clinical-caution`).
-4. Alertas de atenção (gestação, condição relevante) — `clinical-caution-subtle`.
-5. Últimos sinais vitais. Valor anormal: `danger-text` + ícone.
+3. **Alergias** (colírios, fármacos de diagnóstico, soluções de lente de contato) — bloco `clinical-critical-subtle` com ícone. Sem alergias: texto explícito "Nenhuma alergia conhecida" (ausência ≠ não informado; "Não informado" em `clinical-caution`).
+4. Alertas de atenção (usuário de lente de contato com reavaliação vencida, gestação, diabetes, condição relevante) — `clinical-caution-subtle`.
+5. Última refração resumida (OD acima de OE) e data do último exame.
 Hover em item → detalhe; clique → navega. Em tela estreita, colapsa para faixa horizontal no topo.
 
+### RefractionGrid
+Grade de refração usada no exame, na receita e na ordem de serviço.
+- Linhas: **OD sempre acima de OE**. Rótulo em texto, nunca só cor ou posição.
+- Colunas: esfera, cilindro, eixo, adição, DNP, altura, AV com correção para longe. Colunas não usadas pelo documento ficam ocultas, não vazias. Outras medidas de AV (sem correção, perto) ficam no `VisualAcuity`, não na grade.
+- Valores formatados conforme §4 e alinhados à direita.
+- Edição por teclado: Tab percorre a linha OD e depois a OE. Valor fora do passo (0,25 D) ou eixo fora de 1–180 é erro de formulário (`danger`), não alerta clínico.
+- Cilindro diferente de zero sem eixo, ou eixo sem cilindro, bloqueia a emissão do documento.
+
+### VisualAcuity
+- Notação Snellen (`20/20`) ou decimal (`1,0`), conforme configuração da clínica. Uma notação por tela.
+- Sempre informa: olho (OD, OE, AO), distância (longe, perto) e condição (sem correção, com correção).
+
+### Ordem de serviço
+Documento clínico com a especificação da lente que o optometrista envia à ótica. Conteúdo: `RefractionGrid` da receita, tipo de lente, tratamentos e observações. Não tem preço nem dado de venda. Layout de impressão: ver §11.
+
 ### Valores e resultados
+- Aplica-se a medidas com faixa de referência, como a PIO (`16 mmHg`).
 - Anormal: seta (↑ alto / ↓ baixo) + texto + `danger-text`. Crítico: `clinical-critical-text` + ícone.
 - Sempre mostrar faixa de referência ao lado em `text-muted`.
 - Valores alinhados à direita em tabela.
 
 ### Hierarquia de alerta
 
-| Nível         | Token               | Exemplo                                 | Interrompe o fluxo?         |
-| ------------- | ------------------- | --------------------------------------- | --------------------------- |
-| Crítico       | `clinical-critical` | Prescrever item com alergia registrada  | Sim — confirmação explícita |
-| Atenção       | `clinical-caution`  | Interação moderada, gestante            | Não — banner persistente    |
-| Informativo   | `info`              | Exame pendente de resultado             | Não                         |
+| Nível         | Token               | Exemplo                                                          | Interrompe o fluxo?         |
+| ------------- | ------------------- | ---------------------------------------------------------------- | --------------------------- |
+| Crítico       | `clinical-critical` | Usar colírio com alergia registrada; PIO acima do limite; sinal que exige encaminhamento ao oftalmologista | Sim — confirmação explícita |
+| Atenção       | `clinical-caution`  | Lente de contato com reavaliação vencida, gestante, diabetes     | Não — banner persistente    |
+| Informativo   | `info`              | Retorno agendado, documento pendente de assinatura               | Não                         |
+
+### Status
+
+Um mapa central define status → token, ícone e rótulo. Status nunca usa só cor.
+
+| Domínio    | Status                                                                 |
+| ---------- | ---------------------------------------------------------------------- |
+| Consulta   | agendada, confirmada, em atendimento, concluída, faltou, cancelada     |
+| Documento  | rascunho, pendente de assinatura, emitido, cancelado                   |
 
 Evitar fadiga de alerta: crítico só quando há risco real; nunca para avisos operacionais.
 
@@ -180,6 +220,7 @@ Meta: **WCAG 2.2 AA**.
 - Alvo mínimo 24×24px (2.5.8); controles `compact` (28px) atendem.
 - Tamanhos em `rem` — zoom do navegador e preferência de fonte do usuário são respeitados.
 - Rótulos visíveis em todo campo (placeholder não é rótulo).
+- Campo de texto tem sempre fundo `surface`, também quando está dentro de área `surface-sunken`. Motivo: `text-placeholder` sobre `surface-sunken` fica abaixo de 4.5:1.
 
 ---
 
@@ -190,7 +231,8 @@ Dados de saúde são **dados pessoais sensíveis** (LGPD art. 5º II, art. 11). 
 - CPF e telefone **mascarados por padrão** (`***.456.789-**`); revelar é ação explícita (e auditável no back-end).
 - Bloqueio de sessão por inatividade cobre a tela inteira (sem "espiar" o conteúdo por trás com blur fraco).
 - Fontes e assets **self-hosted**: sem requests a CDNs de terceiros a partir de telas com dado de paciente.
-- Impressão (receita, atestado) só do conteúdo necessário.
+- Impressão (receita, ordem de serviço, atestado) só do conteúdo necessário.
+- Valores de refração e ordem de serviço também são dado de saúde: nunca em URL, toast ou notificação.
 
 ---
 
@@ -222,10 +264,15 @@ Padrões ainda **não definidos**. Agentes: se precisar de um destes, **pare e p
 | -------------------------------------- | ------------ | ------------------------------------------------------- |
 | Dark mode                              | Fora da v1   | Arquitetura semantic já permite; usar DTCG Resolver     |
 | Paleta de dataviz (> 5 séries)         | Pendente     | `chart-1..5` são provisórios                            |
-| Layout de impressão (receita/atestado) | Pendente     | Requisitos CFM/ANVISA a levantar                        |
+| Layout de impressão (receita, ordem de serviço, atestado) | Pendente | Requisitos CBO e legislação de optometria a levantar |
+| Integração com autorrefrator e lensômetro | Pendente  | Formato de importação a definir                         |
+| Prisma e base na RefractionGrid        | Pendente     | Fora da grade inicial                                   |
+| AV com pinhole e baixa visão (CD, MM, PL) | Pendente  | Fora do `VisualAcuity` inicial                          |
+| Status da ordem de serviço após emissão | Pendente    | Ex.: enviada à ótica; depende da integração futura      |
+| Venda de óculos e operação de ótica    | Fora do escopo | Ferramenta separada                                 |
 | Bloqueio de classes arbitrárias        | Passo 2      | Tailwind não bloqueia `bg-[#…]`; precisa de lint        |
-| Iconografia                            | Passo 2      | Candidato: Lucide (padrão shadcn), stroke 1.5           |
-| Componentes core                       | Passo 2      | DataTable, Form, Sidebar, PageHeader, StatusBadge, PatientStoryboard, estados vazios/erro |
+| Iconografia                            | Decidido     | Lucide, stroke 1.5                                      |
+| Componentes core                       | Passo 2      | DataTable, Form, Sidebar, PageHeader, StatusBadge, PatientStoryboard, RefractionGrid, VisualAcuity, estados vazios/erro |
 
 ---
 
@@ -234,8 +281,11 @@ Padrões ainda **não definidos**. Agentes: se precisar de um destes, **pare e p
 | #  | Decisão                                    | Motivo                                                         |
 | -- | ------------------------------------------ | -------------------------------------------------------------- |
 | D1 | OKLCH como espaço de cor                   | Luminosidade perceptual previsível; suportado em DTCG 2025.10  |
-| D2 | Atkinson Hyperlegible Next/Mono            | Distinção de caracteres = segurança de dose; tem `tnum`        |
+| D2 | Atkinson Hyperlegible Next/Mono            | Distinção de caracteres = segurança na leitura de refração; tem `tnum`        |
 | D3 | Paletas padrão do Tailwind removidas       | Impede o agente de "inventar" cor                              |
 | D4 | `clinical-*` separado de status do sistema | Evita banalizar o vermelho do risco ao paciente                |
 | D5 | Light-only na v1                           | Ambiente clínico iluminado; reduz superfície de QA             |
 | D6 | Primary petróleo (h=225)                   | Sóbrio, distinto do azul-hospital saturado e do teal genérico  |
+| D7 | Lucide, stroke 1.5                         | Padrão do shadcn; traço fino combina com o tom sóbrio          |
+| D8 | Escopo só clínico (sem ótica)              | Venda de óculos fica em ferramenta separada                    |
+| D9 | Cilindro negativo, transposição na entrada | Padrão da optometria no Brasil; evita ordem de serviço ambígua |

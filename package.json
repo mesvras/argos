@@ -2,6 +2,9 @@
   "name": "argos",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "next dev",
     "prebuild": "npm run tokens:check",
@@ -20,7 +23,7 @@
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4.3.5",
-    "@types/node": "^20",
+    "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "culori": "^4.0.2",

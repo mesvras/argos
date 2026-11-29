@@ -18,20 +18,13 @@
     line-height: var(--text-base--line-height);
   }
 
-  /* Números sempre tabulares: doses, valores, horários e datas alinham em colunas. */
+  /* Números sempre tabulares: valores de refração, medidas, horários e datas alinham em colunas. */
   body,
   input,
   textarea,
   select,
   button {
     font-variant-numeric: tabular-nums;
-  }
-
-  /* Texto clínico longo (evolução, anamnese, laudos). */
-  .prose-clinical {
-    font-size: var(--text-reading);
-    line-height: var(--text-reading--line-height);
-    max-width: 72ch;
   }
 
   * {
@@ -62,7 +55,7 @@
   }
 }
 
-/* Utilitários de densidade (altura de controles e linhas de tabela). */
+/* Utilitários de densidade, duração de movimento e texto clínico. */
 @utility h-control {
   height: var(--size-control-default);
 }
@@ -82,8 +75,19 @@
   height: var(--size-row-comfortable);
 }
 @utility duration-fast {
+  --tw-duration: var(--motion-duration-fast);
   transition-duration: var(--motion-duration-fast);
 }
 @utility duration-base {
+  --tw-duration: var(--motion-duration-base);
   transition-duration: var(--motion-duration-base);
+}
+@utility duration-slow {
+  --tw-duration: var(--motion-duration-slow);
+  transition-duration: var(--motion-duration-slow);
+}
+@utility prose-clinical {
+  font-size: var(--text-reading);
+  line-height: var(--text-reading--line-height);
+  max-width: 72ch;
 }
