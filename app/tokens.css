@@ -76,6 +76,7 @@
   --primary-subtle: var(--primitive-petrol-100);
   --primary-subtle-fg: var(--primitive-petrol-800);
   --danger: var(--primitive-red-600);
+  --danger-hover: var(--primitive-red-700);
   --danger-fg: var(--primitive-neutral-0);
   --danger-subtle: var(--primitive-red-50);
   --danger-subtle-fg: var(--primitive-red-800);
@@ -111,6 +112,7 @@
   --clinical-caution-subtle-fg: var(--primitive-amber-800);
   --clinical-caution-border: var(--primitive-amber-300);
   --clinical-caution-text: var(--primitive-amber-700);
+  --scrim: oklch(0.16 0.004 80 / 0.4);
 
   /* aliases shadcn/ui → semânticos (componentes shadcn funcionam sem edição) */
   --background: var(--canvas);
@@ -177,6 +179,7 @@
   --color-primary-subtle: var(--primary-subtle);
   --color-primary-subtle-fg: var(--primary-subtle-fg);
   --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
   --color-danger-fg: var(--danger-fg);
   --color-danger-subtle: var(--danger-subtle);
   --color-danger-subtle-fg: var(--danger-subtle-fg);
@@ -212,6 +215,7 @@
   --color-clinical-caution-subtle-fg: var(--clinical-caution-subtle-fg);
   --color-clinical-caution-border: var(--clinical-caution-border);
   --color-clinical-caution-text: var(--clinical-caution-text);
+  --color-scrim: var(--scrim);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);

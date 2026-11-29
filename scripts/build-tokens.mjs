@@ -84,6 +84,8 @@ pairs.push(
   ["primary", "surface", AA, "link"],
   ["primary", "canvas", AA, "link sobre canvas"],
   ["primary-subtle-fg", "primary-subtle", AA, "item selecionado"],
+  ["danger-fg", "danger-hover", AA, "botão danger hover"],
+  ["danger-text", "danger-subtle", AA, "botão danger-outline hover"],
 );
 for (const s of ["danger", "warning", "success", "info", "clinical-critical", "clinical-caution"]) {
   pairs.push(

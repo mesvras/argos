@@ -69,6 +69,7 @@ O Tailwind tem as paletas padrão **removidas** (`--color-*: initial`). `bg-red-
 | `border` / `border-strong`           | Divisória decorativa / borda de input (≥ 3:1)             |
 | `focus-ring`                         | Anel de foco (≥ 3:1)                                      |
 | `primary` (+`-hover`, `-fg`, `-subtle`, `-subtle-fg`) | Ação principal, links, seleção           |
+| `scrim`                              | Fundo escurecido atrás de dialog e sheet                  |
 
 **Status do sistema** — `danger`, `warning`, `success`, `info`. Cada um tem 6 variantes:
 
@@ -80,6 +81,8 @@ O Tailwind tem as paletas padrão **removidas** (`--color-*: initial`). `bg-red-
 | `-subtle-fg`  | Texto sobre o fundo suave                    |
 | `-border`     | Borda do badge/banner                        |
 | `-text`       | Texto colorido direto sobre `surface`/`canvas` |
+
+`danger` tem também `danger-hover` (hover do botão danger sólido).
 
 **Alertas clínicos** — `clinical-critical` (carmim) e `clinical-caution` (âmbar), mesmas 6 variantes.
 

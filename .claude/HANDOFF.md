@@ -44,6 +44,8 @@ scripts/build-tokens.mjs  valida (gamut sRGB, pares WCAG, Δmatiz clinical×dang
 app/tokens.css            GERADO — não editar
 app/globals.css           @import tailwind + tokens; base; utilitários h-control/h-row, duration-*, prose-clinical
 app/layout.tsx            fontes self-hosted, lang pt-BR
+components/ui/            componentes base customizados (shadcn new-york)
+app/dev/ui/               referência visual dos componentes (404 em produção)
 docs/specimen.html        preview estático (descartável)
 ```
 
@@ -61,7 +63,7 @@ docs/specimen.html        preview estático (descartável)
 | 2a  | Mesclar scaffold Next + tokens                                 | ✅ feito  |
 | 2a′ | Adaptar `DESIGN.md` à optometria                               | ✅ feito  |
 | 2b  | shadcn init (new-york, CSS vars) sem sobrescrever `globals.css` | ✅ feito  |
-| 2c  | Componentes base em `components/ui`                            | pendente  |
+| 2c  | Componentes base em `components/ui`                            | ✅ feito  |
 | 2d  | Componentes clínicos/ERP + helpers pt-BR                       | pendente  |
 | 2e  | Lint anti-improviso                                            | pendente  |
 | 2f  | `.claude/CLAUDE.md` + gap register                             | pendente  |

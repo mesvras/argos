@@ -39,6 +39,10 @@
     outline-offset: 2px;
   }
 
+  svg.lucide {
+    stroke-width: 1.5;
+  }
+
   ::placeholder {
     color: var(--text-placeholder);
   }
@@ -67,6 +71,14 @@
 }
 @utility h-control-comfortable {
   height: var(--size-control-comfortable);
+}
+@utility size-control {
+  width: var(--size-control-default);
+  height: var(--size-control-default);
+}
+@utility size-control-compact {
+  width: var(--size-control-compact);
+  height: var(--size-control-compact);
 }
 @utility h-row {
   height: var(--size-row-default);
