@@ -1,18 +1,18 @@
-import "@testing-library/jest-dom/vitest";
-import * as axeMatchers from "vitest-axe/matchers";
-import { cleanup } from "@testing-library/react";
-import { afterEach, expect } from "vitest";
+import "@testing-library/jest-dom/vitest"
+import * as axeMatchers from "vitest-axe/matchers"
+import { cleanup } from "@testing-library/react"
+import { afterEach, expect } from "vitest"
 
-expect.extend(axeMatchers);
+expect.extend(axeMatchers)
 
-afterEach(() => cleanup());
+afterEach(() => cleanup())
 
 class ResizeObserverStub {
   observe() {}
   unobserve() {}
   disconnect() {}
 }
-globalThis.ResizeObserver ??= ResizeObserverStub as unknown as typeof ResizeObserver;
-Element.prototype.scrollIntoView ??= () => {};
-Element.prototype.hasPointerCapture ??= () => false;
-Element.prototype.releasePointerCapture ??= () => {};
+globalThis.ResizeObserver ??= ResizeObserverStub as unknown as typeof ResizeObserver
+Element.prototype.scrollIntoView ??= () => {}
+Element.prototype.hasPointerCapture ??= () => false
+Element.prototype.releasePointerCapture ??= () => {}

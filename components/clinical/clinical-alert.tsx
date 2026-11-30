@@ -15,8 +15,10 @@ const LEVELS = {
 const alertVariants = cva("flex gap-2.5 rounded-md border p-3 text-sm", {
   variants: {
     level: {
-      critical: "border-clinical-critical-border bg-clinical-critical-subtle text-clinical-critical-subtle-fg",
-      caution: "border-clinical-caution-border bg-clinical-caution-subtle text-clinical-caution-subtle-fg",
+      critical:
+        "border-clinical-critical-border bg-clinical-critical-subtle text-clinical-critical-subtle-fg",
+      caution:
+        "border-clinical-caution-border bg-clinical-caution-subtle text-clinical-caution-subtle-fg",
       info: "border-info-border bg-info-subtle text-info-subtle-fg",
     },
   },

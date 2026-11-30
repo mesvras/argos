@@ -24,10 +24,20 @@ function assess(value: number, range: Range): Assessment {
 
 function isCritical(value: number, critical?: Partial<Range>): boolean {
   if (!critical) return false
-  return (critical.max !== undefined && value >= critical.max) || (critical.min !== undefined && value <= critical.min)
+  return (
+    (critical.max !== undefined && value >= critical.max) ||
+    (critical.min !== undefined && value <= critical.min)
+  )
 }
 
-function ResultValue({ value, unit, range, critical, fractionDigits = 0, className }: ResultValueProps) {
+function ResultValue({
+  value,
+  unit,
+  range,
+  critical,
+  fractionDigits = 0,
+  className,
+}: ResultValueProps) {
   const assessment = assess(value, range)
   const criticalValue = isCritical(value, critical)
   const fmt = (n: number) => formatDecimal(n, fractionDigits)
@@ -42,10 +52,12 @@ function ResultValue({ value, unit, range, critical, fractionDigits = 0, classNa
         className={cn(
           "inline-flex items-baseline gap-1 font-medium",
           assessment !== "normal" && "text-danger-text",
-          criticalValue && "text-clinical-critical-text"
+          criticalValue && "text-clinical-critical-text",
         )}
       >
-        {criticalValue ? <OctagonAlertIcon aria-hidden="true" className="size-3.5 self-center" /> : null}
+        {criticalValue ? (
+          <OctagonAlertIcon aria-hidden="true" className="size-3.5 self-center" />
+        ) : null}
         {fmt(value)}
         {" "}
         {unit}

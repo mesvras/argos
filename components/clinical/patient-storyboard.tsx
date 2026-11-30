@@ -110,7 +110,7 @@ function PatientStoryboard({
       data-slot="patient-storyboard"
       className={cn(
         "flex w-full flex-col gap-4 border-b border-border bg-surface p-4 lg:h-full lg:w-storyboard lg:shrink-0 lg:overflow-y-auto lg:border-r lg:border-b-0",
-        className
+        className,
       )}
     >
       <header className="flex flex-col gap-1">

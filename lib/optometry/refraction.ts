@@ -30,7 +30,8 @@ export function parseDiopter(text: string): ParseResult {
   const raw = text.replace(/\s+/g, "").replace(DASHES, "-").replaceAll(",", ".")
   if (raw === "") return { ok: true, value: null }
   if (PLANO.test(raw)) return { ok: true, value: 0 }
-  if (!/^[+-]?(\d{1,2}(\.\d{0,2})?|\.\d{1,2})$/.test(raw)) return { ok: false, error: "Valor inválido" }
+  if (!/^[+-]?(\d{1,2}(\.\d{0,2})?|\.\d{1,2})$/.test(raw))
+    return { ok: false, error: "Valor inválido" }
   const value = Number(raw)
   if (!isOnStep(value)) return { ok: false, error: "Use passos de 0,25" }
   return { ok: true, value: value === 0 ? 0 : value }
@@ -157,8 +158,10 @@ function validateFields(rx: Refraction): RefractionIssue[] {
     }
   }
 
-  if (hasCylinder && rx.axis === null) issues.push({ field: "axis", message: "Informe o eixo do cilindro" })
-  else if (!hasCylinder && rx.axis !== null) issues.push({ field: "axis", message: "Eixo sem cilindro" })
+  if (hasCylinder && rx.axis === null)
+    issues.push({ field: "axis", message: "Informe o eixo do cilindro" })
+  else if (!hasCylinder && rx.axis !== null)
+    issues.push({ field: "axis", message: "Eixo sem cilindro" })
   else if (rx.axis !== null && (!Number.isInteger(rx.axis) || !inRange(rx.axis, LIMITS.axis))) {
     issues.push({ field: "axis", message: "Eixo entre 1 e 180" })
   }

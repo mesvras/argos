@@ -13,7 +13,8 @@ const buttonVariants = cva(
         secondary: "bg-surface-sunken text-text hover:bg-surface-hover",
         outline: "border border-border-strong bg-surface text-text hover:bg-surface-hover",
         ghost: "text-text hover:bg-surface-hover",
-        "danger-outline": "border border-danger-border bg-surface text-danger-text hover:bg-danger-subtle",
+        "danger-outline":
+          "border border-danger-border bg-surface text-danger-text hover:bg-danger-subtle",
         danger: "bg-danger text-danger-fg hover:bg-danger-hover",
         link: "text-primary underline-offset-4 hover:underline",
       },
@@ -25,14 +26,12 @@ const buttonVariants = cva(
         "icon-compact": "size-control-compact",
       },
     },
-    compoundVariants: [
-      { variant: "link", class: "h-auto px-0" },
-    ],
+    compoundVariants: [{ variant: "link", class: "h-auto px-0" }],
     defaultVariants: {
       variant: "primary",
       size: "default",
     },
-  }
+  },
 )
 
 function Button({

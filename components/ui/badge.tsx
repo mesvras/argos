@@ -19,7 +19,7 @@ const badgeVariants = cva(
     defaultVariants: {
       variant: "neutral",
     },
-  }
+  },
 )
 
 function Badge({
@@ -27,8 +27,7 @@ function Badge({
   variant = "neutral",
   asChild = false,
   ...props
-}: React.ComponentProps<"span"> &
-  VariantProps<typeof badgeVariants> & { asChild?: boolean }) {
+}: React.ComponentProps<"span"> & VariantProps<typeof badgeVariants> & { asChild?: boolean }) {
   const Comp = asChild ? Slot.Root : "span"
 
   return (

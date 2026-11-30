@@ -52,7 +52,10 @@ export const UNKNOWN_STATUS: StatusDefinition = {
   icon: CircleHelpIcon,
 }
 
-export function getStatus<D extends StatusDomain>(domain: D, key: StatusKey<D> | (string & {})): StatusDefinition {
+export function getStatus<D extends StatusDomain>(
+  domain: D,
+  key: StatusKey<D> | (string & {}),
+): StatusDefinition {
   const map: Record<string, StatusDefinition> = STATUS[domain]
   const name = String(key)
   return Object.hasOwn(map, name) ? map[name] : UNKNOWN_STATUS

@@ -4,7 +4,11 @@ import * as React from "react"
 import { CalendarPlusIcon, CalendarXIcon } from "lucide-react"
 
 import { StatusBadge } from "@/components/clinical/status-badge"
-import { createDataTableColumns, DataTable, type DataTableColumn } from "@/components/erp/data-table"
+import {
+  createDataTableColumns,
+  DataTable,
+  type DataTableColumn,
+} from "@/components/erp/data-table"
 import { EmptyState } from "@/components/erp/empty-state"
 import { PageHeader } from "@/components/erp/page-header"
 import { Button } from "@/components/ui/button"
@@ -23,12 +27,66 @@ type Appointment = {
 }
 
 const APPOINTMENTS: Appointment[] = [
-  { id: "a1", time: "08:00", patient: "Ana Souza", recordNumber: "0001-A", type: "Primeira consulta", room: "Sala 1", durationMin: 40, status: "completed" },
-  { id: "a2", time: "08:40", patient: "Bruno Lima", recordNumber: "0002-B", type: "Retorno", room: "Sala 2", durationMin: 20, status: "no_show" },
-  { id: "a3", time: "09:00", patient: "Carla Dias", recordNumber: "0003-C", type: "Adaptação de LC", room: "Sala 1", durationMin: 60, status: "in_progress" },
-  { id: "a4", time: "10:00", patient: "Diego Alves", recordNumber: "0004-D", type: "Primeira consulta", room: "Sala 2", durationMin: 40, status: "confirmed" },
-  { id: "a5", time: "10:40", patient: "Elisa Rocha", recordNumber: "0005-E", type: "Retorno", room: "Sala 1", durationMin: 20, status: "scheduled" },
-  { id: "a6", time: "11:00", patient: "Fábio Nunes", recordNumber: "0006-F", type: "Retorno", room: "Sala 2", durationMin: 20, status: "cancelled" },
+  {
+    id: "a1",
+    time: "08:00",
+    patient: "Ana Souza",
+    recordNumber: "0001-A",
+    type: "Primeira consulta",
+    room: "Sala 1",
+    durationMin: 40,
+    status: "completed",
+  },
+  {
+    id: "a2",
+    time: "08:40",
+    patient: "Bruno Lima",
+    recordNumber: "0002-B",
+    type: "Retorno",
+    room: "Sala 2",
+    durationMin: 20,
+    status: "no_show",
+  },
+  {
+    id: "a3",
+    time: "09:00",
+    patient: "Carla Dias",
+    recordNumber: "0003-C",
+    type: "Adaptação de LC",
+    room: "Sala 1",
+    durationMin: 60,
+    status: "in_progress",
+  },
+  {
+    id: "a4",
+    time: "10:00",
+    patient: "Diego Alves",
+    recordNumber: "0004-D",
+    type: "Primeira consulta",
+    room: "Sala 2",
+    durationMin: 40,
+    status: "confirmed",
+  },
+  {
+    id: "a5",
+    time: "10:40",
+    patient: "Elisa Rocha",
+    recordNumber: "0005-E",
+    type: "Retorno",
+    room: "Sala 1",
+    durationMin: 20,
+    status: "scheduled",
+  },
+  {
+    id: "a6",
+    time: "11:00",
+    patient: "Fábio Nunes",
+    recordNumber: "0006-F",
+    type: "Retorno",
+    room: "Sala 2",
+    durationMin: 20,
+    status: "cancelled",
+  },
 ]
 
 const helper = createDataTableColumns<Appointment>()
@@ -83,7 +141,11 @@ export function AgendaExample() {
             <TabsTrigger value="empty">Vazio</TabsTrigger>
           </TabsList>
         </Tabs>
-        <Button variant="outline" size="compact" onClick={() => setDensity((d) => (d === "default" ? "compact" : "default"))}>
+        <Button
+          variant="outline"
+          size="compact"
+          onClick={() => setDensity((d) => (d === "default" ? "compact" : "default"))}
+        >
           Densidade: {density === "default" ? "padrão" : "compacta"}
         </Button>
       </div>
@@ -104,7 +166,11 @@ export function AgendaExample() {
             icon={CalendarXIcon}
             title="Nenhuma consulta hoje"
             description="As consultas agendadas para hoje aparecem aqui."
-            action={<Button variant="outline" size="compact">Agendar consulta</Button>}
+            action={
+              <Button variant="outline" size="compact">
+                Agendar consulta
+              </Button>
+            }
           />
         }
       />

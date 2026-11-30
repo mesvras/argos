@@ -11,7 +11,13 @@ type EmptyStateProps = {
   className?: string
 }
 
-function EmptyState({ title, description, icon: Icon = InboxIcon, action, className }: EmptyStateProps) {
+function EmptyState({
+  title,
+  description,
+  icon: Icon = InboxIcon,
+  action,
+  className,
+}: EmptyStateProps) {
   return (
     <div
       data-slot="empty-state"

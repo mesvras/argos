@@ -12,7 +12,7 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
         "placeholder:text-text-placeholder disabled:cursor-not-allowed disabled:bg-surface-sunken disabled:text-text-disabled",
         "file:inline-flex file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-text",
         "aria-invalid:border-danger",
-        className
+        className,
       )}
       {...props}
     />

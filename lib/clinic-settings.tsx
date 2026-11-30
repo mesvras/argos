@@ -24,11 +24,12 @@ export function ClinicSettingsProvider({
   settings?: Partial<ClinicSettings>
   children: React.ReactNode
 }) {
-  const cylinderConvention = settings?.cylinderConvention ?? DEFAULT_CLINIC_SETTINGS.cylinderConvention
+  const cylinderConvention =
+    settings?.cylinderConvention ?? DEFAULT_CLINIC_SETTINGS.cylinderConvention
   const acuityNotation = settings?.acuityNotation ?? DEFAULT_CLINIC_SETTINGS.acuityNotation
   const value = React.useMemo(
     () => ({ cylinderConvention, acuityNotation }),
-    [cylinderConvention, acuityNotation]
+    [cylinderConvention, acuityNotation],
   )
   return <ClinicSettingsContext.Provider value={value}>{children}</ClinicSettingsContext.Provider>
 }

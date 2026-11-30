@@ -23,10 +23,27 @@ import {
 import { ClinicSettingsProvider, type ClinicSettings } from "@/lib/clinic-settings"
 import { APPOINTMENT_STATUS, DOCUMENT_STATUS } from "@/lib/status"
 
-const emptyRow = { sphere: null, cylinder: null, axis: null, addition: null, dnp: null, height: null, acuity: null }
+const emptyRow = {
+  sphere: null,
+  cylinder: null,
+  axis: null,
+  addition: null,
+  dnp: null,
+  height: null,
+  acuity: null,
+}
 
 const sample: RefractionGridValue = {
-  OD: { ...emptyRow, sphere: -1.25, cylinder: -0.5, axis: 90, addition: 2, dnp: 31.5, height: 18, acuity: 20 },
+  OD: {
+    ...emptyRow,
+    sphere: -1.25,
+    cylinder: -0.5,
+    axis: 90,
+    addition: 2,
+    dnp: 31.5,
+    height: 18,
+    acuity: 20,
+  },
   OE: { ...emptyRow, sphere: 0, addition: 2, dnp: 32, height: 18, acuity: 25 },
 }
 
@@ -44,7 +61,10 @@ export function ClinicalShowcase() {
     cylinderConvention: "minus",
     acuityNotation: "snellen",
   })
-  const [output, setOutput] = React.useState<{ value: RefractionGridValue; meta: RefractionChangeMeta } | null>(null)
+  const [output, setOutput] = React.useState<{
+    value: RefractionGridValue
+    meta: RefractionChangeMeta
+  } | null>(null)
 
   return (
     <ClinicSettingsProvider settings={settings}>
@@ -56,7 +76,12 @@ export function ClinicalShowcase() {
               <Label htmlFor="convention">Convenção do cilindro</Label>
               <Select
                 value={settings.cylinderConvention}
-                onValueChange={(v) => setSettings((s) => ({ ...s, cylinderConvention: v as ClinicSettings["cylinderConvention"] }))}
+                onValueChange={(v) =>
+                  setSettings((s) => ({
+                    ...s,
+                    cylinderConvention: v as ClinicSettings["cylinderConvention"],
+                  }))
+                }
               >
                 <SelectTrigger id="convention" className="w-48">
                   <SelectValue />
@@ -71,7 +96,12 @@ export function ClinicalShowcase() {
               <Label htmlFor="notation">Notação de AV</Label>
               <Select
                 value={settings.acuityNotation}
-                onValueChange={(v) => setSettings((s) => ({ ...s, acuityNotation: v as ClinicSettings["acuityNotation"] }))}
+                onValueChange={(v) =>
+                  setSettings((s) => ({
+                    ...s,
+                    acuityNotation: v as ClinicSettings["acuityNotation"],
+                  }))
+                }
               >
                 <SelectTrigger id="notation" className="w-48">
                   <SelectValue />
@@ -110,7 +140,12 @@ export function ClinicalShowcase() {
           <div className="flex flex-col gap-2 text-sm">
             <ResultValue value={16} unit="mmHg" range={{ min: 10, max: 21 }} />
             <ResultValue value={24} unit="mmHg" range={{ min: 10, max: 21 }} />
-            <ResultValue value={32} unit="mmHg" range={{ min: 10, max: 21 }} critical={{ max: 30 }} />
+            <ResultValue
+              value={32}
+              unit="mmHg"
+              range={{ min: 10, max: 21 }}
+              critical={{ max: 30 }}
+            />
             <VisualAcuity eye="OD" distance="longe" correction="cc" value={20} />
             <VisualAcuity eye="OE" distance="perto" correction="sc" value={40} />
           </div>
@@ -147,7 +182,10 @@ export function ClinicalShowcase() {
                 insurance: { name: "Unimed", card: "0 123 456789 00-1" },
               }}
               allergies={["Tropicamida", "Fenilefrina"]}
-              alerts={[{ id: "a", text: "Gestante" }, { id: "b", text: "Reavaliação de lente de contato vencida" }]}
+              alerts={[
+                { id: "a", text: "Gestante" },
+                { id: "b", text: "Reavaliação de lente de contato vencida" },
+              ]}
               lastRefraction={{ OD: sample.OD, OE: sample.OE }}
               lastExamDate="2026-03-01"
             />

@@ -1,6 +1,6 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "vitest"
 
-import { formatAcuity, isSnellenDenominator, SNELLEN_DENOMINATORS } from "@/lib/optometry/acuity";
+import { formatAcuity, isSnellenDenominator, SNELLEN_DENOMINATORS } from "@/lib/optometry/acuity"
 
 describe("acuidade visual", () => {
   test.each([
@@ -19,13 +19,13 @@ describe("acuidade visual", () => {
     [100, "20/100", "0,2"],
     [150, "20/150", "0,13"],
   ] as const)("20/%i em Snellen e decimal", (denominator, snellen, decimal) => {
-    expect(formatAcuity(denominator, "snellen")).toBe(snellen);
-    expect(formatAcuity(denominator, "decimal")).toBe(decimal);
-  });
+    expect(formatAcuity(denominator, "snellen")).toBe(snellen)
+    expect(formatAcuity(denominator, "decimal")).toBe(decimal)
+  })
 
   test("só denominadores da tabela são válidos", () => {
-    expect(isSnellenDenominator(20)).toBe(true);
-    expect(isSnellenDenominator(35)).toBe(false);
-    expect(SNELLEN_DENOMINATORS).toContain(400);
-  });
-});
+    expect(isSnellenDenominator(20)).toBe(true)
+    expect(isSnellenDenominator(35)).toBe(false)
+    expect(SNELLEN_DENOMINATORS).toContain(400)
+  })
+})

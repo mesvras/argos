@@ -46,12 +46,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
 
 const lensTypes = [
   { value: "monofocal", label: "Monofocal" },
@@ -84,7 +79,9 @@ export function UiShowcase() {
       <main className="mx-auto flex max-w-4xl flex-col gap-10 bg-canvas p-8">
         <header className="flex flex-col gap-1">
           <h1 className="text-2xl font-semibold text-text">Componentes base</h1>
-          <p className="text-text-muted">Referência visual de components/ui. Indisponível em produção.</p>
+          <p className="text-text-muted">
+            Referência visual de components/ui. Indisponível em produção.
+          </p>
         </header>
 
         <Section title="Button">
@@ -178,9 +175,15 @@ export function UiShowcase() {
                 Histórico
               </TabsTrigger>
             </TabsList>
-            <TabsContent value="exam" className="text-text-muted">Conteúdo do exame.</TabsContent>
-            <TabsContent value="prescription" className="text-text-muted">Conteúdo da receita.</TabsContent>
-            <TabsContent value="order" className="text-text-muted">Conteúdo da ordem de serviço.</TabsContent>
+            <TabsContent value="exam" className="text-text-muted">
+              Conteúdo do exame.
+            </TabsContent>
+            <TabsContent value="prescription" className="text-text-muted">
+              Conteúdo da receita.
+            </TabsContent>
+            <TabsContent value="order" className="text-text-muted">
+              Conteúdo da ordem de serviço.
+            </TabsContent>
           </Tabs>
         </Section>
 
@@ -213,7 +216,7 @@ export function UiShowcase() {
                         checked={isSelected}
                         onCheckedChange={(checked) =>
                           setSelected((prev) =>
-                            checked ? [...prev, a.id] : prev.filter((id) => id !== a.id)
+                            checked ? [...prev, a.id] : prev.filter((id) => id !== a.id),
                           )
                         }
                       />
@@ -237,7 +240,9 @@ export function UiShowcase() {
               <DialogContent>
                 <DialogHeader>
                   <DialogTitle>Cancelar consulta</DialogTitle>
-                  <DialogDescription>A consulta volta a ficar disponível na agenda.</DialogDescription>
+                  <DialogDescription>
+                    A consulta volta a ficar disponível na agenda.
+                  </DialogDescription>
                 </DialogHeader>
                 <DialogFooter>
                   <DialogClose asChild>

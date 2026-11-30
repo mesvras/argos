@@ -55,7 +55,7 @@ function Combobox({
             "flex h-control w-full cursor-pointer items-center justify-between gap-2 rounded-md border border-border-strong bg-surface px-2.5 text-sm text-text transition-colors duration-fast ease-standard",
             "disabled:cursor-not-allowed disabled:bg-surface-sunken disabled:text-text-disabled aria-invalid:border-danger",
             !selected && "text-text-placeholder",
-            className
+            className,
           )}
           {...props}
         >
@@ -63,11 +63,7 @@ function Combobox({
           <ChevronsUpDownIcon className="size-4 shrink-0 text-text-muted" />
         </button>
       </PopoverTrigger>
-      <PopoverContent
-        id={listId}
-        align="start"
-        className="w-(--radix-popover-trigger-width) p-0"
-      >
+      <PopoverContent id={listId} align="start" className="w-(--radix-popover-trigger-width) p-0">
         <Command>
           <CommandInput placeholder={searchPlaceholder} />
           <CommandList>
@@ -86,7 +82,7 @@ function Combobox({
                   <CheckIcon
                     className={cn(
                       "size-4 text-primary",
-                      option.value === value ? "visible" : "invisible"
+                      option.value === value ? "visible" : "invisible",
                     )}
                   />
                   {option.label}

@@ -17,7 +17,10 @@ export const metadata: Metadata = {
 async function Shell() {
   const collapsed = isSidebarCollapsed((await cookies()).get(SIDEBAR_COOKIE)?.value)
   return (
-    <AppShell defaultCollapsed={collapsed} header={<span className="text-sm text-text-muted">Clínica exemplo</span>}>
+    <AppShell
+      defaultCollapsed={collapsed}
+      header={<span className="text-sm text-text-muted">Clínica exemplo</span>}
+    >
       <AgendaExample />
     </AppShell>
   )

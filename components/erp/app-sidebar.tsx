@@ -25,10 +25,15 @@ function AppSidebar({ items, collapsed, onCollapsedChange }: AppSidebarProps) {
       data-collapsed={collapsed || undefined}
       className={cn(
         "flex h-full shrink-0 flex-col border-r border-border bg-canvas transition-all duration-base ease-standard motion-reduce:transition-none",
-        collapsed ? "w-sidebar-collapsed" : "w-sidebar"
+        collapsed ? "w-sidebar-collapsed" : "w-sidebar",
       )}
     >
-      <div className={cn("flex h-header items-center border-b border-border px-3", collapsed && "justify-center px-0")}>
+      <div
+        className={cn(
+          "flex h-header items-center border-b border-border px-3",
+          collapsed && "justify-center px-0",
+        )}
+      >
         {collapsed ? null : <span className="text-md font-semibold text-text">Argos</span>}
       </div>
 
@@ -45,7 +50,7 @@ function AppSidebar({ items, collapsed, onCollapsedChange }: AppSidebarProps) {
                 active
                   ? "bg-primary-subtle text-primary-subtle-fg"
                   : "text-text-muted hover:bg-surface-hover hover:text-text",
-                collapsed && "justify-center px-0"
+                collapsed && "justify-center px-0",
               )}
             >
               <Icon aria-hidden="true" className="size-4 shrink-0" />
@@ -77,7 +82,11 @@ function AppSidebar({ items, collapsed, onCollapsedChange }: AppSidebarProps) {
           className={cn(!collapsed && "w-full justify-start")}
           onClick={() => onCollapsedChange(!collapsed)}
         >
-          {collapsed ? <PanelLeftOpenIcon aria-hidden="true" /> : <PanelLeftCloseIcon aria-hidden="true" />}
+          {collapsed ? (
+            <PanelLeftOpenIcon aria-hidden="true" />
+          ) : (
+            <PanelLeftCloseIcon aria-hidden="true" />
+          )}
           {collapsed ? null : "Recolher menu"}
         </Button>
       </div>

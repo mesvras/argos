@@ -275,7 +275,7 @@ function RefractionEditor({
   }))
   const [parseErrors, setParseErrors] = React.useState<FieldErrors>({})
   const [showErrors, setShowErrors] = React.useState(
-    () => !!defaultValue && EYES.some((eye) => !isEmptyRow(defaultValue[eye]))
+    () => !!defaultValue && EYES.some((eye) => !isEmptyRow(defaultValue[eye])),
   )
   const [transposedFrom, setTransposedFrom] = React.useState<CylinderConvention | null>(null)
   const [snapshot, setSnapshot] = React.useState<Snapshot | null>(null)
@@ -285,7 +285,11 @@ function RefractionEditor({
     ? { ...ruleErrorsOf(parsed, cylinderConvention), ...parseErrors }
     : parseErrors
 
-  function emit(nextParsed: Parsed, nextParseErrors: FieldErrors, nextTransposed: CylinderConvention | null) {
+  function emit(
+    nextParsed: Parsed,
+    nextParseErrors: FieldErrors,
+    nextTransposed: CylinderConvention | null,
+  ) {
     if (!onChange) return
     const value = { OD: canonicalRow(nextParsed.OD), OE: canonicalRow(nextParsed.OE) }
     const valid =
@@ -304,11 +308,16 @@ function RefractionEditor({
     const nextParseErrors = { ...parseErrors }
     const nextValue = result.ok ? result.value : null
     const changed = parsed[eye][column] !== nextValue
-    const nextParsed = changed ? { ...parsed, [eye]: { ...parsed[eye], [column]: nextValue } } : parsed
+    const nextParsed = changed
+      ? { ...parsed, [eye]: { ...parsed[eye], [column]: nextValue } }
+      : parsed
 
     if (result.ok) {
       delete nextParseErrors[key]
-      setDraft((prev) => ({ ...prev, [eye]: { ...prev[eye], [column]: FORMATTERS[column](result.value) } }))
+      setDraft((prev) => ({
+        ...prev,
+        [eye]: { ...prev[eye], [column]: FORMATTERS[column](result.value) },
+      }))
     } else {
       nextParseErrors[key] = result.error
     }
@@ -398,11 +407,14 @@ function RefractionEditor({
                       spellCheck={false}
                       className={cn(
                         "ml-auto h-control-compact text-right",
-                        column === "dnp" || column === "height" ? "w-24" : "w-20"
+                        column === "dnp" || column === "height" ? "w-24" : "w-20",
                       )}
                       value={draft[eye][column]}
                       onChange={(event) =>
-                        setDraft((prev) => ({ ...prev, [eye]: { ...prev[eye], [column]: event.target.value } }))
+                        setDraft((prev) => ({
+                          ...prev,
+                          [eye]: { ...prev[eye], [column]: event.target.value },
+                        }))
                       }
                       onBlur={() => commit(eye, column)}
                       onKeyDown={(event) => {

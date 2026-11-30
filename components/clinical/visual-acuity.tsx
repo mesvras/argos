@@ -45,12 +45,20 @@ function VisualAcuity({ eye, distance, correction, value, className }: VisualAcu
   )
 }
 
-type VisualAcuitySelectProps = Omit<React.ComponentProps<typeof SelectTrigger>, "value" | "onChange"> & {
+type VisualAcuitySelectProps = Omit<
+  React.ComponentProps<typeof SelectTrigger>,
+  "value" | "onChange"
+> & {
   value: SnellenDenominator | null
   onValueChange: (value: SnellenDenominator) => void
 }
 
-function VisualAcuitySelect({ value, onValueChange, className, ...props }: VisualAcuitySelectProps) {
+function VisualAcuitySelect({
+  value,
+  onValueChange,
+  className,
+  ...props
+}: VisualAcuitySelectProps) {
   const { acuityNotation } = useClinicSettings()
   return (
     <Select

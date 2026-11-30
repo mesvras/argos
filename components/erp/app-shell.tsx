@@ -35,7 +35,9 @@ function AppShell({ defaultCollapsed = false, header, children }: AppShellProps)
         <AppSidebar items={NAV_ITEMS} collapsed={collapsed} onCollapsedChange={changeCollapsed} />
         <div className="flex min-w-0 flex-1 flex-col">
           {header ? (
-            <header className="flex h-header shrink-0 items-center border-b border-border bg-surface px-6">{header}</header>
+            <header className="flex h-header shrink-0 items-center border-b border-border bg-surface px-6">
+              {header}
+            </header>
           ) : null}
           <main id={MAIN_ID} tabIndex={-1} className="flex-1 overflow-y-auto focus:outline-none">
             {children}

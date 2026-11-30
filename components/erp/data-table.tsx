@@ -19,7 +19,13 @@ import {
   type RowSelectionState,
   type SortingState,
 } from "@tanstack/react-table"
-import { ArrowDownIcon, ArrowUpDownIcon, ArrowUpIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
+import {
+  ArrowDownIcon,
+  ArrowUpDownIcon,
+  ArrowUpIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+} from "lucide-react"
 
 import { EmptyState } from "@/components/erp/empty-state"
 import { ErrorState } from "@/components/erp/error-state"
@@ -92,7 +98,11 @@ const ROW_HEIGHT: Record<Density, string> = { compact: "h-row-compact", default:
 const DEFAULT_SORTING: SortingState = []
 const DEFAULT_SELECTION: RowSelectionState = {}
 
-function useControllable<T>(value: T | undefined, onChange: React.Dispatch<React.SetStateAction<T>> | undefined, initial: T) {
+function useControllable<T>(
+  value: T | undefined,
+  onChange: React.Dispatch<React.SetStateAction<T>> | undefined,
+  initial: T,
+) {
   const [inner, setInner] = React.useState<T>(initial)
   return [value ?? inner, onChange ?? setInner] as const
 }
@@ -135,7 +145,11 @@ function DataTable<TData extends RowData>({
   className,
 }: DataTableProps<TData>) {
   const [sorting, setSortingState] = useControllable(sortingProp, onSortingChange, DEFAULT_SORTING)
-  const [rowSelection, setRowSelection] = useControllable(rowSelectionProp, onRowSelectionChange, DEFAULT_SELECTION)
+  const [rowSelection, setRowSelection] = useControllable(
+    rowSelectionProp,
+    onRowSelectionChange,
+    DEFAULT_SELECTION,
+  )
   const [pagination, setPagination] = useControllable(paginationProp, onPaginationChange, {
     pageIndex: 0,
     pageSize: pageSize ?? Number.MAX_SAFE_INTEGER,
@@ -242,7 +256,7 @@ function DataTable<TData extends RowData>({
             key={cell.id}
             className={cn(
               cell.column.columnDef.meta?.align === "right" && "text-right",
-              cell.column.id === "__select" && "w-10"
+              cell.column.id === "__select" && "w-10",
             )}
           >
             <table.FlexRender cell={cell} />
@@ -275,11 +289,17 @@ function DataTable<TData extends RowData>({
                       key={header.id}
                       scope="col"
                       aria-sort={
-                        canSort ? (sorted === "asc" ? "ascending" : sorted === "desc" ? "descending" : "none") : undefined
+                        canSort
+                          ? sorted === "asc"
+                            ? "ascending"
+                            : sorted === "desc"
+                              ? "descending"
+                              : "none"
+                          : undefined
                       }
                       className={cn(
                         align === "right" && "text-right",
-                        header.column.id === "__select" && "w-10"
+                        header.column.id === "__select" && "w-10",
                       )}
                     >
                       {canSort ? (
@@ -288,7 +308,7 @@ function DataTable<TData extends RowData>({
                           onClick={header.column.getToggleSortingHandler()}
                           className={cn(
                             "inline-flex cursor-pointer items-center gap-1 rounded-sm text-xs font-medium text-text-muted transition-colors duration-fast ease-standard hover:text-text",
-                            align === "right" && "flex-row-reverse"
+                            align === "right" && "flex-row-reverse",
                           )}
                         >
                           {content}
@@ -297,7 +317,10 @@ function DataTable<TData extends RowData>({
                           ) : sorted === "desc" ? (
                             <ArrowDownIcon aria-hidden="true" className="size-3.5" />
                           ) : (
-                            <ArrowUpDownIcon aria-hidden="true" className="size-3.5 text-text-disabled" />
+                            <ArrowUpDownIcon
+                              aria-hidden="true"
+                              className="size-3.5 text-text-disabled"
+                            />
                           )}
                         </button>
                       ) : (
@@ -314,7 +337,10 @@ function DataTable<TData extends RowData>({
       </div>
 
       {paginated ? (
-        <nav aria-label={`Paginação de ${label}`} className="flex items-center justify-end gap-2 text-sm text-text-muted">
+        <nav
+          aria-label={`Paginação de ${label}`}
+          className="flex items-center justify-end gap-2 text-sm text-text-muted"
+        >
           <span aria-live="polite" aria-atomic="true">
             Página {table.state.pagination.pageIndex + 1} de {Math.max(table.getPageCount(), 1)}
           </span>
