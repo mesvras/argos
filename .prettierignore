@@ -4,3 +4,4 @@ package-lock.json
 app/tokens.css
 .claude
 .impeccable
+.storybook/static

@@ -28,14 +28,15 @@ Em desenvolvimento, `/dev/ui` mostra os componentes e `/dev/agenda` mostra uma t
 
 ## Comandos
 
-| Comando                | Função                                                                       |
-| ---------------------- | ---------------------------------------------------------------------------- |
-| `npm run check`        | Roda tokens, lint, tipos, formatação e testes. Use antes de enviar mudanças. |
-| `npm test`             | Testes unitários e de componentes                                            |
-| `npm run lint`         | ESLint, incluindo as regras do design system                                 |
-| `npm run format`       | Formata o código com Prettier                                                |
-| `npm run tokens`       | Valida os tokens e gera `app/tokens.css`                                     |
-| `npm run tokens:check` | Só valida os tokens. O build executa esta verificação.                       |
+| Comando                | Função                                                                               |
+| ---------------------- | ------------------------------------------------------------------------------------ |
+| `npm run check`        | Roda tokens, lint, tipos, formatação e testes. Use antes de enviar mudanças.         |
+| `npm run storybook`    | Catálogo de componentes em `localhost:6006` (só desenvolvimento local; não publicar) |
+| `npm test`             | Testes unitários e de componentes                                                    |
+| `npm run lint`         | ESLint, incluindo as regras do design system                                         |
+| `npm run format`       | Formata o código com Prettier                                                        |
+| `npm run tokens`       | Valida os tokens e gera `app/tokens.css`                                             |
+| `npm run tokens:check` | Só valida os tokens. O build executa esta verificação.                               |
 
 ## Estrutura
 

@@ -44,3 +44,7 @@ next-env.d.ts
 CLAUDE.local.md
 .venv/
 .impeccable/
+
+# storybook
+.storybook/static/
+*storybook.log

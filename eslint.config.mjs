@@ -153,7 +153,7 @@ const eslintConfig = defineConfig([
     files: ["lib/notify.ts", "lib/notify.test.ts"],
     rules: { "no-restricted-imports": restrictedImports({ toast: false }) },
   },
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
+  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", ".storybook/static/**"]),
 ])
 
 export default eslintConfig
