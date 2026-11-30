@@ -71,7 +71,7 @@ docs/specimen.html        preview estático (descartável)
 | 2d1 | Lógica de domínio (formatação, refração, AV, status, notify, config da clínica) | ✅ feito  |
 | 2d2 | Componentes clínicos (`components/clinical`)                    | ✅ feito  |
 | 2d3 | Componentes de ERP (`components/erp`)                           | ✅ feito  |
-| 2e  | Lint anti-improviso                                            | pendente  |
+| 2e  | Lint anti-improviso                                            | ✅ feito  |
 | 2f  | `.claude/CLAUDE.md` + gap register                             | pendente  |
 | 2g  | Cabeçalhos de segurança (CSP, Referrer-Policy, noindex…)       | pendente  |
 
@@ -84,6 +84,10 @@ Detalhes de cada sub-passo:
 - **2f** — regras: seguir `DESIGN.md`; importar de `@/components/ui` / `@/components/clinical`; só tokens semânticos; `clinical-critical` só para risco ao paciente; nenhum dado de paciente em título, URL, toast, console; faltou padrão → gap register e perguntar; planejar composição antes de codar tela.
 
 - **2g** — `poweredByHeader: false`; CSP com nonce (`default-src 'self'`); `Referrer-Policy: no-referrer`; `X-Content-Type-Options: nosniff`; `frame-ancestors 'none'`; `Permissions-Policy`; `robots` noindex; `NEXT_TELEMETRY_DISABLED=1`.
+
+## Verificação
+
+`npm run check` roda tokens:check, lint (regras do design system), tsc, Prettier e testes. Rodar antes de entregar qualquer mudança.
 
 ## Pendências
 

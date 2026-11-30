@@ -280,7 +280,7 @@ Padrões ainda **não definidos**. Agentes: se precisar de um destes, **pare e p
 | AV com pinhole e baixa visão (CD, MM, PL) | Pendente  | Fora do `VisualAcuity` inicial                          |
 | Status da ordem de serviço após emissão | Pendente    | Ex.: enviada à ótica; depende da integração futura      |
 | Venda de óculos e operação de ótica    | Fora do escopo | Ferramenta separada                                 |
-| Bloqueio de classes arbitrárias        | Passo 2      | Tailwind não bloqueia `bg-[#…]`; precisa de lint        |
+| Bloqueio de classes arbitrárias        | Feito        | ESLint (`npm run lint`); regras provadas em `tests/lint` |
 | Iconografia                            | Decidido     | Lucide, stroke 1.5                                      |
 | Componentes core                       | Passo 2      | DataTable, Form, Sidebar, PageHeader, StatusBadge, PatientStoryboard, RefractionGrid, VisualAcuity, estados vazios/erro |
 
