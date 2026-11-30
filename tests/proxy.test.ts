@@ -2,7 +2,7 @@
 import { NextRequest } from "next/server"
 import { describe, expect, test } from "vitest"
 
-import { config, proxy } from "./proxy"
+import { config, proxy } from "@/proxy"
 
 function run(headers: Record<string, string> = {}) {
   return proxy(new NextRequest("http://localhost/agenda", { headers }))

@@ -42,3 +42,5 @@ next-env.d.ts
 
 # local
 CLAUDE.local.md
+.venv/
+.impeccable/

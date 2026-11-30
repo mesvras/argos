@@ -2,6 +2,5 @@
 node_modules
 package-lock.json
 app/tokens.css
-docs/specimen.html
 .claude
 .impeccable

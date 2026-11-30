@@ -57,5 +57,19 @@
     "typescript": "^5",
     "vitest": "^5.1.2",
     "vitest-axe": "^0.1.0"
+  },
+  "prettier": {
+    "semi": false,
+    "singleQuote": false,
+    "trailingComma": "all",
+    "printWidth": 100,
+    "plugins": [
+      "prettier-plugin-tailwindcss"
+    ],
+    "tailwindStylesheet": "./app/globals.css",
+    "tailwindFunctions": [
+      "cn",
+      "cva"
+    ]
   }
 }

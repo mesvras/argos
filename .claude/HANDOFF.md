@@ -49,7 +49,6 @@ components/erp/           AppShell, AppSidebar (cookie argos_sidebar), PageHeade
 components/clinical/      StatusBadge, ClinicalAlert, ResultValue, VisualAcuity, RefractionGrid, PatientStoryboard
 lib/                      formatação pt-BR, optometria (refração, AV), status, notify, configuração da clínica
 app/dev/ui/, app/dev/agenda/  referência visual e tela de exemplo (404 em produção)
-docs/specimen.html        preview estático (descartável)
 ```
 
 ## Como os tokens chegam ao Tailwind
