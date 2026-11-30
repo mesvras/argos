@@ -126,7 +126,11 @@ Carregada self-hosted via `@fontsource-variable` (sem request a Google Fonts —
   - Esfera, cilindro e adição: sinal sempre explícito, duas casas, passo 0,25 D (`+1,25`, `−0,75`). A exibição usa o sinal tipográfico `−` (U+2212). Na digitação, o campo aceita `-` e converte para `−`.
   - Zero por coluna: esfera `Plano`; cilindro vazio (sem eixo); adição vazia (sem adição).
   - Eixo: inteiro de 1 a 180 com `°` (`90°`). 0° é escrito como 180°. Só existe quando há cilindro.
-  - Convenção do cilindro: **sempre negativo** ao gravar e exibir. Receita externa em cilindro positivo é transposta na entrada (esfera + cilindro; cilindro com sinal oposto; eixo ± 90°, entre 1 e 180), com aviso visível de que houve transposição.
+  - Convenção do cilindro:
+    - **Armazenamento sempre em cilindro negativo** (forma canônica): API, banco e cálculos.
+    - **Exibição e entrada na convenção da clínica** (configuração por clínica: negativo, padrão, ou positivo). Trocar a configuração não altera dado gravado.
+    - Receita externa na outra convenção é transposta na entrada (esfera + cilindro; cilindro com sinal oposto; eixo ± 90°, entre 1 e 180), com aviso visível de que houve transposição.
+    - Lógica em `lib/optometry/refraction.ts` (`transpose`, `toCanonical`, `toConvention`). Não reimplementar.
   - A ordem de serviço informa a convenção de forma explícita.
   - DNP e altura: uma casa, em mm (`31,5 mm`).
 - Sem caixa-alta em frases. `uppercase` só em rótulos de grupo `xs` com `tracking-wide`.
@@ -182,7 +186,7 @@ Grade de refração usada no exame, na receita e na ordem de serviço.
 - Cilindro diferente de zero sem eixo, ou eixo sem cilindro, bloqueia a emissão do documento.
 
 ### VisualAcuity
-- Notação Snellen (`20/20`) ou decimal (`1,0`), conforme configuração da clínica. Uma notação por tela.
+- Notação Snellen (`20/20`) ou decimal (`1,0`), conforme configuração da clínica (a mesma da convenção do cilindro). Uma notação por tela. Valor guardado como denominador Snellen; decimal é derivado.
 - Sempre informa: olho (OD, OE, AO), distância (longe, perto) e condição (sem correção, com correção).
 
 ### Ordem de serviço
@@ -236,6 +240,7 @@ Dados de saúde são **dados pessoais sensíveis** (LGPD art. 5º II, art. 11). 
 - Fontes e assets **self-hosted**: sem requests a CDNs de terceiros a partir de telas com dado de paciente.
 - Impressão (receita, ordem de serviço, atestado) só do conteúdo necessário.
 - Valores de refração e ordem de serviço também são dado de saúde: nunca em URL, toast ou notificação.
+- Toast só por `notify` (`lib/notify.ts`), que aceita apenas mensagens fixas do catálogo. Nunca chamar `toast()` do sonner direto.
 
 ---
 
@@ -291,4 +296,4 @@ Padrões ainda **não definidos**. Agentes: se precisar de um destes, **pare e p
 | D6 | Primary petróleo (h=225)                   | Sóbrio, distinto do azul-hospital saturado e do teal genérico  |
 | D7 | Lucide, stroke 1.5                         | Padrão do shadcn; traço fino combina com o tom sóbrio          |
 | D8 | Escopo só clínico (sem ótica)              | Venda de óculos fica em ferramenta separada                    |
-| D9 | Cilindro negativo, transposição na entrada | Padrão da optometria no Brasil; evita ordem de serviço ambígua |
+| D9 | Cilindro canônico negativo; exibição configurável por clínica | Uma forma no banco evita ambiguidade; clínicas que usam positivo continuam atendidas. Pendente de validação com optometrista |

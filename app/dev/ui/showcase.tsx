@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { PlusIcon, Trash2Icon, SettingsIcon } from "lucide-react"
-import { toast } from "sonner"
+import { notify } from "@/lib/notify"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -274,7 +274,7 @@ export function UiShowcase() {
               <TooltipContent>Atalho: N</TooltipContent>
             </Tooltip>
 
-            <Button variant="outline" onClick={() => toast.success("Alterações salvas")}>
+            <Button variant="outline" onClick={() => notify.success("saved")}>
               Toast
             </Button>
           </div>

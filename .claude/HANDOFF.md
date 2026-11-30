@@ -65,6 +65,9 @@ docs/specimen.html        preview estático (descartável)
 | 2b  | shadcn init (new-york, CSS vars) sem sobrescrever `globals.css` | ✅ feito  |
 | 2c  | Componentes base em `components/ui`                            | ✅ feito  |
 | 2d  | Componentes clínicos/ERP + helpers pt-BR                       | pendente  |
+| 2d1 | Lógica de domínio (formatação, refração, AV, status, notify, config da clínica) | ✅ feito  |
+| 2d2 | Componentes clínicos (`components/clinical`)                    | pendente  |
+| 2d3 | Componentes de ERP (`components/erp`)                           | pendente  |
 | 2e  | Lint anti-improviso                                            | pendente  |
 | 2f  | `.claude/CLAUDE.md` + gap register                             | pendente  |
 | 2g  | Cabeçalhos de segurança (CSP, Referrer-Policy, noindex…)       | pendente  |
@@ -81,8 +84,7 @@ Detalhes de cada sub-passo:
 
 ## Pendências
 
-- **Validar D9 (cilindro negativo, transposição na entrada) com optometrista cliente.** Provisório até lá; lembrar antes de implementar `RefractionGrid`/transposição (2d). Manter a lógica isolada para permitir troca.
-- **Validar com optometrista cliente** a convenção de cilindro negativo com transposição na entrada (`DESIGN.md` D9) antes do 2d. Manter a lógica de transposição isolada para permitir mudança.
+- **Validar D9 com optometrista cliente** (canônico negativo; exibição configurável por clínica, padrão negativo). Provisório até lá; lembrar antes de implementar `RefractionGrid` (2d2). Lógica isolada em `lib/optometry/refraction.ts`.
 
 - Tailwind ligado só via Turbopack; Storybook/Vitest (Passo 3) exigirão `@tailwindcss/postcss`.
 
