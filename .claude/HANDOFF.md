@@ -10,8 +10,8 @@ Usuário primário: **optometristas** (prontuário, leitura rápida entre consul
 Roteiro de 5 passos para tornar o design system legível por máquina, de modo que agentes componham com peças definidas em vez de inventar UI:
 
 1. ✅ Identidade visual + tokens
-2. ⏭️ Design system em código (shadcn customizado + componentes core + regras para agente)
-3. Dar "olhos" e restrições ao agente (Storybook, skills, MCP)
+2. ✅ Design system em código (shadcn customizado + componentes core + regras para agente)
+3. ⏭️ Dar "olhos" e restrições ao agente (Storybook, skills, MCP)
 4. Fluxo de construção de telas (planejar → compor → critique → Playwright)
 5. Gap register vivo (evitar improviso)
 
@@ -67,12 +67,12 @@ docs/specimen.html        preview estático (descartável)
 | 2a′ | Adaptar `DESIGN.md` à optometria                               | ✅ feito  |
 | 2b  | shadcn init (new-york, CSS vars) sem sobrescrever `globals.css` | ✅ feito  |
 | 2c  | Componentes base em `components/ui`                            | ✅ feito  |
-| 2d  | Componentes clínicos/ERP + helpers pt-BR                       | pendente  |
+| 2d  | Componentes clínicos/ERP + helpers pt-BR                       | ✅ feito  |
 | 2d1 | Lógica de domínio (formatação, refração, AV, status, notify, config da clínica) | ✅ feito  |
 | 2d2 | Componentes clínicos (`components/clinical`)                    | ✅ feito  |
 | 2d3 | Componentes de ERP (`components/erp`)                           | ✅ feito  |
 | 2e  | Lint anti-improviso                                            | ✅ feito  |
-| 2f  | `.claude/CLAUDE.md` + gap register                             | pendente  |
+| 2f  | `.claude/CLAUDE.md` + gap register                             | ✅ feito  |
 | 2g  | Cabeçalhos de segurança (CSP, Referrer-Policy, noindex…)       | pendente  |
 
 Detalhes de cada sub-passo:
@@ -80,7 +80,7 @@ Detalhes de cada sub-passo:
 - **2b** — feito sem `shadcn init` (CLI 4.x passou a usar presets): `components.json` escrito à mão, estilo new-york. `shadcn add` importa `cn` do pacote npm `cn`, que não conhece nossas escalas (`h-control`, `text-reading`, `duration-*`): **sempre trocar para `@/lib/utils`** (regra de lint no 2e). `dark:` desligado por `@custom-variant dark` (light-only).
 - **2c** — button (primary, secondary, outline, ghost, danger-outline, danger), input, select, combobox, checkbox, dialog, sheet, popover, tooltip, tabs, table, badge, toast (sonner, sem dado de paciente). Aplicar `h-control`, `rounded-md`, `text-sm`, `duration-fast`, `ease-standard`.
 - **2d** — `PatientStoryboard`, `ClinicalAlert`, `StatusBadge`, `DataTable` (TanStack), `PageHeader`, `AppSidebar`, `EmptyState`, `ErrorState`, `LoadingState`, `ResultValue`, helpers pt-BR (`formatDecimal`, `formatDate`, `maskCPF`); `RefractionGrid`, `VisualAcuity` (spec em `DESIGN.md` §7).
-- **2e** — bloquear classes arbitrárias, hex/rgb em `className`/`style`, imports de `Button/Input/Table` fora de `@/components/ui`. Candidato: `eslint-plugin-better-tailwindcss` + `no-restricted-syntax`/`no-restricted-imports`; fallback: grep no CI.
+- **2e** — `eslint-plugin-better-tailwindcss` (classe fora do tema, valor arbitrário, variável livre, paleta padrão) + `no-restricted-syntax` (cor em `style`/`fill`/`stroke`) + `react/forbid-elements` (elementos crus em `app/`) + `no-restricted-imports` (Radix só em `components/ui`, TanStack só no `DataTable`, `toast` só no `notify`, pacote `cn` banido). Regras provadas em `tests/lint`.
 - **2f** — regras: seguir `DESIGN.md`; importar de `@/components/ui` / `@/components/clinical`; só tokens semânticos; `clinical-critical` só para risco ao paciente; nenhum dado de paciente em título, URL, toast, console; faltou padrão → gap register e perguntar; planejar composição antes de codar tela.
 
 - **2g** — `poweredByHeader: false`; CSP com nonce (`default-src 'self'`); `Referrer-Policy: no-referrer`; `X-Content-Type-Options: nosniff`; `frame-ancestors 'none'`; `Permissions-Policy`; `robots` noindex; `NEXT_TELEMETRY_DISABLED=1`.
@@ -91,9 +91,9 @@ Detalhes de cada sub-passo:
 
 ## Pendências
 
-- **Validar D9 com optometrista cliente** (canônico negativo; exibição configurável por clínica, padrão negativo). Provisório até lá; lembrar antes de implementar `RefractionGrid` (2d2). Lógica isolada em `lib/optometry/refraction.ts`.
+- **Validar D9 com optometrista cliente** (canônico negativo; exibição configurável por clínica, padrão negativo). Provisório até lá, junto com a regra "erro até transpor" e os limites de refração. Lógica isolada em `lib/optometry/refraction.ts`.
 
-- Tailwind ligado só via Turbopack; Storybook/Vitest (Passo 3) exigirão `@tailwindcss/postcss`.
+- Tailwind ligado só via Turbopack; o Storybook (Passo 3) vai exigir `@tailwindcss/postcss`.
 
 - Layout de impressão (receita, ordem de serviço, atestado) — requisitos CBO e legislação de optometria ainda não levantados.
 

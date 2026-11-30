@@ -133,6 +133,7 @@ Carregada self-hosted via `@fontsource-variable` (sem request a Google Fonts —
     - Lógica em `lib/optometry/refraction.ts` (`transpose`, `toCanonical`, `toConvention`). Não reimplementar.
   - A ordem de serviço informa a convenção de forma explícita.
   - DNP e altura: uma casa, em mm (`31,5 mm`).
+  - Limites aceitos (provisórios, a validar com optometrista): esfera −30,00 a +30,00; cilindro −10,00 a +10,00; adição +0,25 a +4,00; eixo 1 a 180; DNP 20 a 40 mm; altura 10 a 40 mm. Fonte única: `LIMITS` e `MILLIMETER_LIMITS` em `lib/optometry/refraction.ts`.
 - Sem caixa-alta em frases. `uppercase` só em rótulos de grupo `xs` com `tracking-wide`.
 
 ---
@@ -282,7 +283,13 @@ Padrões ainda **não definidos**. Agentes: se precisar de um destes, **pare e p
 | Venda de óculos e operação de ótica    | Fora do escopo | Ferramenta separada                                 |
 | Bloqueio de classes arbitrárias        | Feito        | ESLint (`npm run lint`); regras provadas em `tests/lint` |
 | Iconografia                            | Decidido     | Lucide, stroke 1.5                                      |
-| Componentes core                       | Passo 2      | DataTable, Form, Sidebar, PageHeader, StatusBadge, PatientStoryboard, RefractionGrid, VisualAcuity, estados vazios/erro |
+| Componentes core                       | Feito        | `components/ui`, `components/clinical`, `components/erp` (ver `.claude/CLAUDE.md`) |
+| Padrão de formulário                   | Pendente     | Campo com rótulo, ajuda e erro; validação (biblioteca a decidir) e envio; inclui `Textarea` |
+| Máscara de telefone                    | Pendente     | §9 exige; só existe `maskCPF`                            |
+| Cabeçalhos de segurança                | Pendente     | CSP, Referrer-Policy, nosniff, frame-ancestors, noindex (passo 2g) |
+| Busca global e atalhos (⌘K)            | Pendente     | `components/ui/command` existe; falta o padrão de uso    |
+| Teclado de tablet para refração        | Pendente     | `inputMode="decimal"` no iOS não tem "−"                 |
+| Desempenho de tabelas grandes          | Pendente     | DataTable re-renderiza tudo; reavaliar acima de centenas de linhas por página |
 
 ---
 
