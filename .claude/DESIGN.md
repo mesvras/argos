@@ -242,6 +242,7 @@ Dados de saúde são **dados pessoais sensíveis** (LGPD art. 5º II, art. 11). 
 - Bloqueio de sessão por inatividade cobre a tela inteira (sem "espiar" o conteúdo por trás com blur fraco).
 - Fontes e assets **self-hosted**: sem requests a CDNs de terceiros a partir de telas com dado de paciente.
 - Impressão (receita, ordem de serviço, atestado) só do conteúdo necessário.
+- CSP estrita: script só com nonce (`'strict-dynamic'`); `<style>` só com nonce ou hash conhecido; páginas sem cache (`no-store`) e fora de buscadores.
 - Valores de refração e ordem de serviço também são dado de saúde: nunca em URL, toast ou notificação.
 - Toast só por `notify` (`lib/notify.ts`), que aceita apenas mensagens fixas do catálogo. Nunca chamar `toast()` do sonner direto.
 
@@ -286,7 +287,8 @@ Padrões ainda **não definidos**. Agentes: se precisar de um destes, **pare e p
 | Componentes core                       | Feito        | `components/ui`, `components/clinical`, `components/erp` (ver `.claude/CLAUDE.md`) |
 | Padrão de formulário                   | Pendente     | Campo com rótulo, ajuda e erro; validação (biblioteca a decidir) e envio; inclui `Textarea` |
 | Máscara de telefone                    | Pendente     | §9 exige; só existe `maskCPF`                            |
-| Cabeçalhos de segurança                | Pendente     | CSP, Referrer-Policy, nosniff, frame-ancestors, noindex (passo 2g) |
+| Cabeçalhos de segurança                | Feito        | CSP com nonce em `proxy.ts`; demais cabeçalhos em `lib/security-headers.ts` |
+| Relatório de violações de CSP (`report-to`) | Pendente | Precisa de endpoint (API ou serviço); detecta injeção e quebra após upgrade de biblioteca |
 | Busca global e atalhos (⌘K)            | Pendente     | `components/ui/command` existe; falta o padrão de uso    |
 | Teclado de tablet para refração        | Pendente     | `inputMode="decimal"` no iOS não tem "−"                 |
 | Desempenho de tabelas grandes          | Pendente     | DataTable re-renderiza tudo; reavaliar acima de centenas de linhas por página |

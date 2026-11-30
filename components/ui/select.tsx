@@ -66,6 +66,7 @@ function SelectContent({
       >
         <SelectScrollUpButton />
         <SelectPrimitive.Viewport
+          nonce={globalThis.__webpack_nonce__}
           className={cn(
             "p-1",
             position === "popper" &&

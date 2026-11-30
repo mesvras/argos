@@ -73,7 +73,7 @@ docs/specimen.html        preview estático (descartável)
 | 2d3 | Componentes de ERP (`components/erp`)                           | ✅ feito  |
 | 2e  | Lint anti-improviso                                            | ✅ feito  |
 | 2f  | `.claude/CLAUDE.md` + gap register                             | ✅ feito  |
-| 2g  | Cabeçalhos de segurança (CSP, Referrer-Policy, noindex…)       | pendente  |
+| 2g  | Cabeçalhos de segurança (CSP, Referrer-Policy, noindex…)       | ✅ feito  |
 
 Detalhes de cada sub-passo:
 

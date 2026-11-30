@@ -68,6 +68,13 @@ Só depois de aprovado (ver "Faltou um padrão?").
 - `ErrorState` nunca recebe `error.message` nem resposta da API.
 - Nada de request a CDN de terceiros (fontes e assets são locais).
 
+## Segurança (CSP)
+
+- A CSP de produção (`lib/security-headers.ts`, aplicada em `proxy.ts`) só executa script com nonce e só aceita `<style>` com nonce ou hash conhecido. Toda página é renderizada por request para receber o nonce.
+- Proibido: `<script>` inline, `dangerouslySetInnerHTML` com script ou estilo, `eval`, e afrouxar a CSP (`'unsafe-inline'` em script, `'unsafe-eval'` em produção).
+- Biblioteca que injeta `<style>`: leia o nonce de `globalThis.__webpack_nonce__` (definido por `CspNonce` no layout) ou, se o CSS for fixo, registre o hash com teste, como o do sonner.
+- Mudou dependência de UI? Verifique em `npm run build && npx next start` que o console não mostra violação de CSP.
+
 ## Verificação
 
 Rode `npm run check` antes de entregar: tokens, lint, tipos, Prettier e testes.

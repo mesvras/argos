@@ -15,6 +15,15 @@ npm install
 npm run dev
 ```
 
+Variáveis de ambiente:
+
+| Variável                    | Uso                                                                                                                                     |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_API_URL`       | URL da API (https em produção). A origem entra no `connect-src` da CSP; valor inválido impede a resposta. Definida no momento do build. |
+| `NEXT_TELEMETRY_DISABLED=1` | Desliga a telemetria do Next.js. Defina no CI e no servidor.                                                                            |
+
+A CSP de produção usa `upgrade-insecure-requests`: para rodar `npm run build && npx next start` localmente, use um navegador que isente `localhost` (Chrome, Firefox).
+
 Em desenvolvimento, `/dev/ui` mostra os componentes e `/dev/agenda` mostra uma tela de exemplo. As duas rotas não existem em produção.
 
 ## Comandos
