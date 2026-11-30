@@ -45,6 +45,8 @@ app/tokens.css            GERADO — não editar
 app/globals.css           @import tailwind + tokens; base; utilitários h-control/h-row, duration-*, prose-clinical
 app/layout.tsx            fontes self-hosted, lang pt-BR
 components/ui/            componentes base customizados (shadcn new-york)
+components/clinical/      StatusBadge, ClinicalAlert, ResultValue, VisualAcuity, RefractionGrid, PatientStoryboard
+lib/                      formatação pt-BR, optometria (refração, AV), status, notify, configuração da clínica
 app/dev/ui/               referência visual dos componentes (404 em produção)
 docs/specimen.html        preview estático (descartável)
 ```
@@ -66,7 +68,7 @@ docs/specimen.html        preview estático (descartável)
 | 2c  | Componentes base em `components/ui`                            | ✅ feito  |
 | 2d  | Componentes clínicos/ERP + helpers pt-BR                       | pendente  |
 | 2d1 | Lógica de domínio (formatação, refração, AV, status, notify, config da clínica) | ✅ feito  |
-| 2d2 | Componentes clínicos (`components/clinical`)                    | pendente  |
+| 2d2 | Componentes clínicos (`components/clinical`)                    | ✅ feito  |
 | 2d3 | Componentes de ERP (`components/erp`)                           | pendente  |
 | 2e  | Lint anti-improviso                                            | pendente  |
 | 2f  | `.claude/CLAUDE.md` + gap register                             | pendente  |

@@ -9,6 +9,8 @@ import {
   normalizeAxis,
   parseAxis,
   parseDiopter,
+  parseMillimeters,
+  MILLIMETER_LIMITS,
   toCanonical,
   toConvention,
   transpose,
@@ -167,5 +169,18 @@ describe("validateRefraction", () => {
 
   test("valor fora da faixa é erro", () => {
     expect(validateRefraction(rx(-31, null, null))[0].field).toBe("sphere");
+  });
+});
+
+describe("parseMillimeters", () => {
+  test("aceita uma casa e sufixo mm", () => {
+    expect(parseMillimeters("31,5", MILLIMETER_LIMITS.dnp)).toEqual({ ok: true, value: 31.5 });
+    expect(parseMillimeters("32 mm", MILLIMETER_LIMITS.dnp)).toEqual({ ok: true, value: 32 });
+    expect(parseMillimeters("", MILLIMETER_LIMITS.dnp)).toEqual({ ok: true, value: null });
+  });
+
+  test("rejeita fora da faixa e duas casas", () => {
+    expect(parseMillimeters("50", MILLIMETER_LIMITS.dnp).ok).toBe(false);
+    expect(parseMillimeters("31,55", MILLIMETER_LIMITS.dnp).ok).toBe(false);
   });
 });

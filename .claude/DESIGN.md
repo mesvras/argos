@@ -184,6 +184,8 @@ Grade de refração usada no exame, na receita e na ordem de serviço.
 - Valores formatados conforme §4 e alinhados à direita.
 - Edição por teclado: Tab percorre a linha OD e depois a OE. Valor fora do passo (0,25 D) ou eixo fora de 1–180 é erro de formulário (`danger`), não alerta clínico.
 - Cilindro diferente de zero sem eixo, ou eixo sem cilindro, bloqueia a emissão do documento.
+- Cilindro digitado na convenção oposta à da clínica é **erro de formulário** até a pessoa clicar em **Transpor**, que converte só as linhas afetadas e deixa um aviso persistente ("Valores transpostos de cilindro positivo"). A conversão nunca é silenciosa. **Desfazer transposição** existe até a próxima edição de refração.
+- A convenção ativa aparece sempre junto da grade.
 
 ### VisualAcuity
 - Notação Snellen (`20/20`) ou decimal (`1,0`), conforme configuração da clínica (a mesma da convenção do cilindro). Uma notação por tela. Valor guardado como denominador Snellen; decimal é derivado.

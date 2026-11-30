@@ -49,6 +49,22 @@ export function parseAxis(text: string): ParseResult {
   return { ok: true, value }
 }
 
+export const MILLIMETER_LIMITS = {
+  dnp: { min: 20, max: 40 },
+  height: { min: 10, max: 40 },
+} as const
+
+export function parseMillimeters(text: string, limits: { min: number; max: number }): ParseResult {
+  const raw = text.replace(/\s+/g, "").replace(/mm$/i, "").replaceAll(",", ".")
+  if (raw === "") return { ok: true, value: null }
+  if (!/^\d{1,2}(\.\d?)?$/.test(raw)) return { ok: false, error: "Valor inválido" }
+  const value = Number(raw)
+  if (value < limits.min || value > limits.max) {
+    return { ok: false, error: `Entre ${limits.min} e ${limits.max} mm` }
+  }
+  return { ok: true, value }
+}
+
 export function isOnStep(value: number): boolean {
   return Number.isInteger(Math.round(value * 1e6) / 1e6 / DIOPTER_STEP)
 }

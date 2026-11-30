@@ -80,6 +80,18 @@
   width: var(--size-control-compact);
   height: var(--size-control-compact);
 }
+@utility w-storyboard {
+  width: var(--size-layout-storyboard);
+}
+@utility w-sidebar {
+  width: var(--size-layout-sidebar);
+}
+@utility w-sidebar-collapsed {
+  width: var(--size-layout-sidebar-collapsed);
+}
+@utility h-header {
+  height: var(--size-layout-header);
+}
 @utility h-row {
   height: var(--size-row-default);
 }
